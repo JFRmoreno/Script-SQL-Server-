@@ -28,10 +28,15 @@ BEGIN
     );
 END
 GO
-
-
+IF NOT EXISTS (
+    SELECT 1 
+    FROM sys.indexes 
+    WHERE name = 'IX_Products_Name' 
+      AND object_id = OBJECT_ID('dbo.Products')
+)
 BEGIN
     CREATE NONCLUSTERED INDEX IX_Products_Name
         ON dbo.Products ([Name]);
 END
 GO
+
